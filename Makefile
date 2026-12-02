@@ -1,4 +1,4 @@
-OBJECTS = source/loader.o source/kmain.o drivers/io.o drivers/framebuffer.o drivers/pic.o drivers/interrupts.o drivers/interrupt_asm.o drivers/interrupt_handlers.o drivers/hardware_interrupt_enabler.o drivers/keyboard.o
+OBJECTS = source/loader.o source/kmain.o drivers/io.o drivers/framebuffer.o drivers/pic.o drivers/interrupts.o drivers/interrupt_asm.o drivers/interrupt_handlers.o drivers/hardware_interrupt_enabler.o drivers/keyboard.o drivers/input.o
 CC = gcc
 CFLAGS = -I. -m32 -nostdlib -nostdinc -fno-builtin -fno-stack-protector -fno-pie -nostartfiles -nodefaultlibs -Wall -Wextra -Werror -c
 AS = nasm

@@ -1,8 +1,8 @@
 #include "drivers/interrupts.h"
 #include "drivers/pic.h"
 #include "drivers/io.h"
-#include "drivers/framebuffer.h"
 #include "drivers/keyboard.h"
+#include "drivers/input.h"
 
 #define INTERRUPTS_DESCRIPTOR_COUNT 256
 #define INTERRUPTS_KEYBOARD 33
@@ -42,16 +42,10 @@ void interrupt_handler(__attribute__((unused)) struct cpu_state cpu, u32int inte
             while (inb(0x64) & 1) {
                 input = keyboard_read_scan_code();
 
-                if (input == KEYBOARD_ESCAPE) {
-                    fb_clear();
-                } else if (!(input & 0x80) && input <= KEYBOARD_MAX_ASCII) {
+                if (!(input & 0x80) && input <= KEYBOARD_MAX_ASCII) {
                     ascii = keyboard_scan_code_to_ascii(input);
-                    if (ascii == '\b') {
-                        fb_backspace();
-                    } else if (ascii == '\n') {
-                        fb_newline();
-                    } else if (ascii != 0) {
-                        fb_write_char(ascii);
+                    if (ascii != 0) {
+                        input_put(ascii);
                     }
                 }
             }
