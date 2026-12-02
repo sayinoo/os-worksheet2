@@ -2,6 +2,7 @@ global loader
 extern sum_of_three
 extern multiply
 extern max
+extern kmain
 
 MAGIC_NUMBER      equ 0x1BADB002
 FLAGS             equ 0x0
@@ -40,6 +41,8 @@ loader:
     call max
     add esp, 8
     mov edi, eax
+
+    call kmain
 
     mov eax, 0xCAFEBABE
 .loop:
