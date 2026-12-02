@@ -128,3 +128,17 @@ void fb_write_int(int n)
         fb_write_char(digits[count]);
     }
 }
+
+void fb_backspace(void)
+{
+    if (cursor_x > 0) {
+        cursor_x--;
+    } else if (cursor_y > 0) {
+        cursor_y--;
+        cursor_x = FB_WIDTH - 1;
+    } else {
+        return;
+    }
+    fb_write_cell(cursor_y * FB_WIDTH + cursor_x, ' ', colour);
+    fb_move(cursor_x, cursor_y);
+}

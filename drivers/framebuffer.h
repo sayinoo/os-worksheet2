@@ -25,5 +25,6 @@ void fb_write_char(char c);
 void fb_write_string(const char *s);
 void fb_write_int(int n);
 void fb_newline(void);
+void fb_backspace(void);
 
 #endif
