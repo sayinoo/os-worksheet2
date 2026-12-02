@@ -1,9 +1,14 @@
-OBJECTS = source/loader.o
+OBJECTS = source/loader.o source/kmain.o
+CC = gcc
+CFLAGS = -m32 -nostdlib -nostdinc -fno-builtin -fno-stack-protector -fno-pie -nostartfiles -nodefaultlibs -Wall -Wextra -Werror -c
 
 all: os.iso
 
 source/loader.o: source/loader.asm
 	nasm -f elf source/loader.asm -o source/loader.o
+
+source/kmain.o: source/kmain.c
+	$(CC) $(CFLAGS) source/kmain.c -o source/kmain.o
 
 kernel.elf: $(OBJECTS) source/link.ld
 	ld -T source/link.ld -melf_i386 $(OBJECTS) -o kernel.elf
@@ -18,4 +23,3 @@ run: os.iso
 
 clean:
 	rm -f source/*.o kernel.elf os.iso iso/boot/kernel.elf logQ.txt
-
